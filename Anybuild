@@ -8,9 +8,6 @@ config = laravel_config(
     composer_enable = True,
     composer_build_script = "post-update-cmd",
     php_public_dir = "public",
-    commands = {
-        "after_deploy": "php artisan storage:link --force && php artisan migrate --force",
-    },
 )
 
 build = laravel_build(config)
@@ -19,4 +16,7 @@ laravel_serve(
     config,
     build,
     name = "dessertku",
+    commands = {
+        "after_deploy": "php artisan storage:link --force && php artisan migrate --force",
+    },
 )
