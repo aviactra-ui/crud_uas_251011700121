@@ -1,4 +1,3 @@
-
 @extends('layouts.app')
 
 @section('title', 'Detail Dessert - DessertKu')
@@ -22,18 +21,32 @@
 
                     @if ($dessert->gambar)
 
-                       
-<img
-    src="{{ str_starts_with($dessert->gambar, 'desserts/')
-        ? asset('storage/' . $dessert->gambar)
-        : (str_starts_with($dessert->gambar, 'images/')
-            ? asset($dessert->gambar)
-            : asset('images/' . $dessert->gambar)) }}"
-    alt="{{ $dessert->nama_dessert }}"
-    class="img-fluid rounded-4 shadow"
-    style="width: 100%; height: 350px; object-fit: cover;"
->
+                        @php
+                            if ($dessert->nama_dessert === 'Chocolate Cookies') {
+                                $urlGambar = asset('images/desserts/chocolate-cookie.jpg');
+                            } elseif ($dessert->nama_dessert === 'Cheese Croissant') {
+                                $urlGambar = asset('images/desserts/cheese-croissant.jpg');
+                            } elseif (str_starts_with($dessert->gambar, 'desserts/')) {
+                                $urlGambar = asset('storage/' . $dessert->gambar);
+                            } elseif (str_starts_with($dessert->gambar, 'images/')) {
+                                $urlGambar = asset($dessert->gambar);
+                            } else {
+                                $urlGambar = asset('images/' . $dessert->gambar);
+                            }
+                        @endphp
 
+                        <img
+                            src="{{ $urlGambar }}"
+                            alt="{{ $dessert->nama_dessert }}"
+                            class="img-fluid rounded-4 shadow"
+                            style="width: 100%; height: 350px; object-fit: cover;"
+                            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                        >
+
+                        <div class="bg-light rounded-4 align-items-center justify-content-center"
+                             style="height: 350px; display: none;">
+                            <span class="fs-1">🍰</span>
+                        </div>
 
                     @else
 

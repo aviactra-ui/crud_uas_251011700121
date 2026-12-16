@@ -1,4 +1,3 @@
-
 @extends('layouts.app')
 
 @section('title', 'Katalog Dessert - DessertKu')
@@ -6,10 +5,12 @@
 @section('content')
 
 <div class="container py-5">
-  <div class="text-center mb-5">
+
+    <div class="text-center mb-5">
         <h1 class="fw-bold" style="color: #6f3d2e;">
             Katalog DessertKu
         </h1>
+
         <p class="text-muted">
             Berbagai pilihan cake dan dessert lezat untuk menemani harimu.
         </p>
@@ -23,18 +24,43 @@
 
                 <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden">
 
-     @if ($dessert->gambar)
-    <img
-        src="{{ str_starts_with($dessert->gambar, 'desserts/')
-            ? asset('storage/' . $dessert->gambar)
-            : (str_starts_with($dessert->gambar, 'images/')
-                ? asset($dessert->gambar)
-                : asset('images/' . $dessert->gambar)) }}"
-        alt="{{ $dessert->nama_dessert }}"
-        class="card-img-top"
-        style="height: 250px; object-fit: cover;"
-    >
-@endif
+                    @if ($dessert->gambar)
+
+                        @php
+                            if ($dessert->nama_dessert === 'Chocolate Cookies') {
+                                $urlGambar = asset('images/desserts/chocolate-cookie.jpg');
+                            } elseif ($dessert->nama_dessert === 'Cheese Croissant') {
+                                $urlGambar = asset('images/desserts/cheese-croissant.jpg');
+                            } elseif (str_starts_with($dessert->gambar, 'desserts/')) {
+                                $urlGambar = asset('storage/' . $dessert->gambar);
+                            } elseif (str_starts_with($dessert->gambar, 'images/')) {
+                                $urlGambar = asset($dessert->gambar);
+                            } else {
+                                $urlGambar = asset('images/' . $dessert->gambar);
+                            }
+                        @endphp
+
+                        <img
+                            src="{{ $urlGambar }}"
+                            alt="{{ $dessert->nama_dessert }}"
+                            class="card-img-top"
+                            style="height: 250px; object-fit: cover;"
+                            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                        >
+
+                        <div class="bg-light align-items-center justify-content-center"
+                             style="height: 250px; display: none;">
+                            <span class="fs-1">🍰</span>
+                        </div>
+
+                    @else
+
+                        <div class="bg-light d-flex align-items-center justify-content-center"
+                             style="height: 250px;">
+                            <span class="fs-1">🍰</span>
+                        </div>
+
+                    @endif
 
                     <div class="card-body p-4 d-flex flex-column">
 
@@ -75,9 +101,11 @@
 
             <div class="col-12 text-center py-5">
                 <div class="fs-1 mb-3">🍰</div>
+
                 <h5 class="fw-bold" style="color: #6f3d2e;">
                     Belum Ada Dessert Tersedia
                 </h5>
+
                 <p class="text-muted">
                     Silakan kunjungi kembali katalog kami.
                 </p>
