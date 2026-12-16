@@ -8,6 +8,9 @@ config = laravel_config(
     composer_enable = True,
     composer_build_script = "post-update-cmd",
     php_public_dir = "public",
+    commands = {
+        "after_deploy": "php artisan migrate --force && php artisan db:seed --force",
+    },
 )
 
 build = laravel_build(config)
@@ -16,8 +19,4 @@ laravel_serve(
     config,
     build,
     name = "dessertku",
-    commands = {
-        "start": "php -S 0.0.0.0:8080 -t public",
-        "after_deploy": "php artisan migrate --force && php artisan db:seed --force",
-    },
 )
