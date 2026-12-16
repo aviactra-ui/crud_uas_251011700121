@@ -16,7 +16,4 @@ laravel_serve(
     config,
     build,
     name = "dessertku",
-    commands = {
-        "after_deploy": "php artisan storage:link --force && php artisan migrate --force",
-    },
 )
