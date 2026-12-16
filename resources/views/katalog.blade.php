@@ -27,10 +27,7 @@
                     @if ($dessert->gambar)
 
                         @php
-                            if ($dessert->nama_dessert === 'Chocolate Cookies') {
-                                $urlGambar = asset('images/desserts/chocolate-cookie.jpg');
-                            } elseif ($dessert->nama_dessert === 'Cheese Croissant') {
-                                $urlGambar = asset('images/desserts/cheese-croissant.jpg');
+                            if {
                             } elseif (str_starts_with($dessert->gambar, 'desserts/')) {
                                 $urlGambar = asset('storage/' . $dessert->gambar);
                             } elseif (str_starts_with($dessert->gambar, 'images/')) {
