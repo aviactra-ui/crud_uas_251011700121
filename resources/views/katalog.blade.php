@@ -10,7 +10,6 @@
         <h1 class="fw-bold" style="color: #6f3d2e;">
             Katalog DessertKu
         </h1>
-
         <p class="text-muted">
             Berbagai pilihan cake dan dessert lezat untuk menemani harimu.
         </p>
@@ -21,19 +20,19 @@
         @forelse ($desserts as $dessert)
 
             <div class="col-lg-4 col-md-6">
-
                 <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden">
 
                     @if ($dessert->gambar)
 
                         @php
-                            if {
-                            } elseif (str_starts_with($dessert->gambar, 'desserts/')) {
-                                $urlGambar = asset('storage/' . $dessert->gambar);
-                            } elseif (str_starts_with($dessert->gambar, 'images/')) {
-                                $urlGambar = asset($dessert->gambar);
+                            $gambar = $dessert->gambar;
+
+                            if (str_starts_with($gambar, 'desserts/')) {
+                                $urlGambar = asset('storage/' . $gambar);
+                            } elseif (str_starts_with($gambar, 'images/')) {
+                                $urlGambar = asset($gambar);
                             } else {
-                                $urlGambar = asset('images/' . $dessert->gambar);
+                                $urlGambar = asset('images/' . $gambar);
                             }
                         @endphp
 
@@ -75,7 +74,6 @@
                         </p>
 
                         <div class="mt-auto">
-
                             <h5 class="fw-bold mb-3" style="color: #9b5d45;">
                                 Rp {{ number_format($dessert->harga, 0, ',', '.') }}
                             </h5>
@@ -85,24 +83,19 @@
                                 <i class="bi bi-eye me-2"></i>
                                 Lihat Detail
                             </a>
-
                         </div>
 
                     </div>
-
                 </div>
-
             </div>
 
         @empty
 
             <div class="col-12 text-center py-5">
                 <div class="fs-1 mb-3">🍰</div>
-
                 <h5 class="fw-bold" style="color: #6f3d2e;">
                     Belum Ada Dessert Tersedia
                 </h5>
-
                 <p class="text-muted">
                     Silakan kunjungi kembali katalog kami.
                 </p>
@@ -111,7 +104,6 @@
         @endforelse
 
     </div>
-
 </div>
 
 @endsection
