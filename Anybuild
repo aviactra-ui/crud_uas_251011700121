@@ -9,7 +9,7 @@ config = laravel_config(
     composer_build_script = "post-update-cmd",
     php_public_dir = "public",
     commands = {
-        "after_deploy": "php artisan migrate --force && php artisan db:seed --force",
+        "after_deploy": "php artisan migrate --force",
     },
 )
 
