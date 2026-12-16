@@ -21,7 +21,8 @@
         </div>
 
         <div class="table-responsive">
-            <table class="table table-bordered table-hover align-middle">
+            <table id="tabelDessert"
+                class="table table-bordered table-hover align-middle">
 
                 <thead class="table-light">
                     <tr>
@@ -42,15 +43,38 @@
 
                             <td class="text-center">
                                 @if ($dessert->gambar)
-                                    <img src="{{ asset('storage/' . $dessert->gambar) }}"
-                                        width="70" height="60"
-                                        style="object-fit: cover;">
+                                    @php
+                                        $gambar = $dessert->gambar;
+
+                                        $gambarKhusus = [
+                                            'desserts/cheese-croissant.jpg',
+                                            'desserts/chocolate-cookie.jpg',
+                                        ];
+
+                                        $pathGambar = str_contains($gambar, '/')
+                                            ? $gambar
+                                            : 'desserts/' . $gambar;
+
+                                        $urlGambar = in_array($pathGambar, $gambarKhusus)
+                                            ? asset('images/' . $pathGambar)
+                                            : asset('storage/' . $pathGambar);
+                                    @endphp
+
+                                    <img src="{{ $urlGambar }}"
+                                        alt="{{ $dessert->nama_dessert }}"
+                                        width="70"
+                                        height="60"
+                                        style="object-fit: cover; border-radius: 8px;"
+                                        onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+
+                                    <span style="display:none;">🍰</span>
                                 @else
                                     🍰
                                 @endif
                             </td>
 
                             <td>{{ $dessert->nama_dessert }}</td>
+
                             <td>{{ $dessert->komposisi }}</td>
 
                             <td>
@@ -96,3 +120,4 @@
 </div>
 
 @endsection
+```

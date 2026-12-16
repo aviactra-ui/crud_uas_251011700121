@@ -6,8 +6,7 @@
 @section('content')
 
 <div class="container py-5">
-
-]    <div class="text-center mb-5">
+  <div class="text-center mb-5">
         <h1 class="fw-bold" style="color: #6f3d2e;">
             Katalog DessertKu
         </h1>
