@@ -1,3 +1,4 @@
+
 @extends('layouts.app')
 
 @section('title', 'Detail Dessert - DessertKu')
@@ -12,30 +13,43 @@
     </a>
 
     <div class="card border-0 shadow rounded-4 overflow-hidden">
+
         <div class="row g-0 align-items-center">
 
             <div class="col-md-6">
+
                 <div class="p-3 p-md-4 text-center">
+
                     @if ($dessert->gambar)
-                        <img src="{{ asset('storage/' . $dessert->gambar) }}"
+
+                        <img
+                            src="{{ str_starts_with($dessert->gambar, 'images/')
+                                ? asset($dessert->gambar)
+                                : asset('storage/' . $dessert->gambar) }}"
                             alt="{{ $dessert->nama_dessert }}"
                             class="img-fluid rounded-4 shadow"
-                            style="width: 100%; height: 350px; object-fit: cover;">
+                            style="width: 100%; height: 350px; object-fit: cover;"
+                        >
+
                     @else
+
                         <div class="bg-light rounded-4 d-flex align-items-center justify-content-center"
-                            style="height: 350px;">
+                             style="height: 350px;">
                             <span class="fs-1">🍰</span>
                         </div>
+
                     @endif
+
                 </div>
+
             </div>
 
-       
             <div class="col-md-6">
+
                 <div class="card-body p-4 p-lg-5">
 
                     <span class="badge mb-3"
-                        style="background-color: #f3dfd0; color: #6f3d2e;">
+                          style="background-color: #f3dfd0; color: #6f3d2e;">
                         {{ $dessert->kategori }}
                     </span>
 
@@ -65,9 +79,11 @@
                     </p>
 
                 </div>
+
             </div>
 
         </div>
+
     </div>
 
 </div>

@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\Storage;
 
 class DessertController extends Controller
 {
-    public function index()
+    public function  index()
     {
         $desserts = Dessert::latest()->get();
 
