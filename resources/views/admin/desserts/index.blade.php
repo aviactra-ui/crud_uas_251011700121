@@ -43,22 +43,22 @@
 
                             <td class="text-center">
                                 @if ($dessert->gambar)
-                                    @php
-                                        $gambar = $dessert->gambar;
+                                   @php
+    $gambar = $dessert->gambar;
 
-                                        $gambarKhusus = [
-                                            'desserts/cheese-croissant.jpg',
-                                            'desserts/chocolate-cookie.jpg',
-                                        ];
-
-                                        $pathGambar = str_contains($gambar, '/')
-                                            ? $gambar
-                                            : 'desserts/' . $gambar;
-
-                                        $urlGambar = in_array($pathGambar, $gambarKhusus)
-                                            ? asset('images/' . $pathGambar)
-                                            : asset('storage/' . $pathGambar);
-                                    @endphp
+    if (in_array($gambar, [
+        'desserts/cheese-croissant.jpg',
+        'desserts/chocolate-cookies.jpg'
+    ])) {
+        $urlGambar = asset('images/' . $gambar);
+    } elseif (str_starts_with($gambar, 'desserts/')) {
+        $urlGambar = asset('storage/' . $gambar);
+    } elseif (str_starts_with($gambar, 'images/')) {
+        $urlGambar = asset($gambar);
+    } else {
+        $urlGambar = asset('images/' . $gambar);
+    }
+@endphp
 
                                     <img src="{{ $urlGambar }}"
                                         alt="{{ $dessert->nama_dessert }}"
