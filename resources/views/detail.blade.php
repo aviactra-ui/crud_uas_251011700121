@@ -22,14 +22,18 @@
 
                     @if ($dessert->gambar)
 
-                        <img
-                            src="{{ str_starts_with($dessert->gambar, 'images/')
-                                ? asset($dessert->gambar)
-                                : asset('storage/' . $dessert->gambar) }}"
-                            alt="{{ $dessert->nama_dessert }}"
-                            class="img-fluid rounded-4 shadow"
-                            style="width: 100%; height: 350px; object-fit: cover;"
-                        >
+                       
+<img
+    src="{{ str_starts_with($dessert->gambar, 'desserts/')
+        ? asset('storage/' . $dessert->gambar)
+        : (str_starts_with($dessert->gambar, 'images/')
+            ? asset($dessert->gambar)
+            : asset('images/' . $dessert->gambar)) }}"
+    alt="{{ $dessert->nama_dessert }}"
+    class="img-fluid rounded-4 shadow"
+    style="width: 100%; height: 350px; object-fit: cover;"
+>
+
 
                     @else
 
