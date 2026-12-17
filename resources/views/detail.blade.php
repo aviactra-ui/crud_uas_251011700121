@@ -16,22 +16,24 @@
         <div class="row g-0 align-items-center">
 
             <div class="col-md-6">
-
                 <div class="p-3 p-md-4 text-center">
 
                     @if ($dessert->gambar)
 
                         @php
-                            if ($dessert->nama_dessert === 'Chocolate Cookies') {
-                                $urlGambar = asset('images/desserts/chocolate-cookie.jpg');
-                            } elseif ($dessert->nama_dessert === 'Cheese Croissant') {
-                                $urlGambar = asset('images/desserts/cheese-croissant.jpg');
-                            } elseif (str_starts_with($dessert->gambar, 'desserts/')) {
-                                $urlGambar = asset('storage/' . $dessert->gambar);
-                            } elseif (str_starts_with($dessert->gambar, 'images/')) {
-                                $urlGambar = asset($dessert->gambar);
+                            $gambar = $dessert->gambar;
+
+                            if (in_array($gambar, [
+                                'desserts/cheese-croissant.jpg',
+                                'desserts/chocolate-cookies.jpg'
+                            ])) {
+                                $urlGambar = asset('images/' . $gambar);
+                            } elseif (str_starts_with($gambar, 'desserts/')) {
+                                $urlGambar = asset('storage/' . $gambar);
+                            } elseif (str_starts_with($gambar, 'images/')) {
+                                $urlGambar = asset($gambar);
                             } else {
-                                $urlGambar = asset('images/' . $dessert->gambar);
+                                $urlGambar = asset('images/' . $gambar);
                             }
                         @endphp
 
@@ -58,11 +60,9 @@
                     @endif
 
                 </div>
-
             </div>
 
             <div class="col-md-6">
-
                 <div class="card-body p-4 p-lg-5">
 
                     <span class="badge mb-3"
@@ -96,11 +96,9 @@
                     </p>
 
                 </div>
-
             </div>
 
         </div>
-
     </div>
 
 </div>
