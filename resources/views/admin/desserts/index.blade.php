@@ -43,14 +43,13 @@
 
                             <td class="text-center">
                                 @if ($dessert->gambar)
-                                   @php
+                                 @php
     $gambar = $dessert->gambar;
 
-    if (in_array($gambar, [
-        'desserts/cheese-croissant.jpg',
-        'desserts/chocolate-cookies.jpg'
-    ])) {
-        $urlGambar = asset('images/' . $gambar);
+    if ($gambar === 'desserts/cheese-croissant.jpg') {
+        $urlGambar = asset('images/desserts/cheese-croissant.jpg');
+    } elseif ($gambar === 'desserts/chocolate-cookies.jpg') {
+        $urlGambar = asset('images/desserts/chocolate-cookies.jpg');
     } elseif (str_starts_with($gambar, 'desserts/')) {
         $urlGambar = asset('storage/' . $gambar);
     } elseif (str_starts_with($gambar, 'images/')) {
