@@ -27,14 +27,18 @@
                         @php
                             $gambar = $dessert->gambar;
 
-                           if (in_array($gambar, [
-    'desserts/cheese-croissant.jpg',
-    'desserts/chocolate-cookies.jpg'
-])) {
-    $urlGambar = asset('images/' . $gambar);
-} elseif (str_starts_with($gambar, 'desserts/')) {
-    $urlGambar = asset('storage/' . $gambar);
-}
+                            if (in_array($gambar, [
+                                'desserts/cheese-croissant.jpg',
+                                'desserts/chocolate-cookies.jpg'
+                            ])) {
+                                $urlGambar = asset('images/' . $gambar);
+                            } elseif (str_starts_with($gambar, 'desserts/')) {
+                                $urlGambar = asset('storage/' . $gambar);
+                            } elseif (str_starts_with($gambar, 'images/')) {
+                                $urlGambar = asset($gambar);
+                            } else {
+                                $urlGambar = asset('images/' . $gambar);
+                            }
                         @endphp
 
                         <img
